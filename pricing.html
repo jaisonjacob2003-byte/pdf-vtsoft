@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisionTech Pricing</title>
+
+<style>
+/* ================= GLOBAL ================= */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fa;
+}
+
+/* ======== TOP HEADER ======== */
+.top-section {
+    background: #0052cc;
+    color: white;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-section img.logo {
+    width: 80px;
+}
+
+.top-section h1 {
+    font-size: 32px;
+}
+
+/* ======== SUBSCRIPTION TITLE ======== */
+.subscription-title {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* ======== ANNUAL / MONTHLY SWITCH ======== */
+.toggle-box {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.toggle-box button {
+    width: 130px;
+    padding: 12px;
+    border: 2px solid #000;
+    background: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.toggle-box .active {
+    background: #000;
+    color: #fff;
+}
+
+/* ======== PRICING CARD ======== */
+.pricing-section {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+
+}
+
+.pricing-card {
+    background: linear-gradient(90deg, rgb(19,75,144), #bde3ff);
+    padding: 25px;
+    width: 50%;
+    max-width: 1000px;
+    border-radius: 12px;
+    display: flex;
+    gap: 25px;
+}
+
+.pricing-card .left {
+    width: 30%;
+    text-align: center;
+    color: white;
+}
+
+.pricing-card .right{
+    color: rgb(0, 0, 0);
+}
+
+.pricing-card .price {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+.pricing-card button {
+    padding: 12px 22px;
+    background: #0057ff;
+    color:white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pricing-card button:hover {
+    background:#003fad;
+}
+
+/* ======== POPUP MODAL (Iframe) ======== */
+#popupModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.55);
+    justify-content:center;
+    align-items:center;
+    z-index: 9999;
+}
+
+.modal-box {
+    width: 430px;
+    height: 600px;
+    background:#fff;
+    border-radius:12px;
+    overflow:hidden;
+    animation: fadeIn .25s ease;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    background:#0052cc;
+    color:#fff;
+    text-align:center;
+    padding:12px;
+    font-size:18px;
+}
+
+.modal-box iframe {
+    width:100%;
+    height:540px;
+    border:0;
+}
+
+.close-btn {
+    text-align:center;
+    padding:10px;
+    background:#eee;
+    cursor:pointer;
+    font-size:16px;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:scale(0.9);}
+    to {opacity:1; transform:scale(1);}
+}
+
+/* HOW IT WORKS */
+.how-it-works {
+  padding: 70px 30px;
+  text-align: center;
+}
+.how-it-works h2 {
+  font-size: 38px;
+  margin-bottom: 45px;
+}
+.hiw-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 45px;
+  flex-wrap: wrap;
+}
+.hiw-step {
+  max-width: 330px;
+  text-align: center;
+}
+.hiw-step img {
+  width: 140px;
+  margin-bottom: 18px;
+}
+.hiw-step h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+.hiw-step p {
+  color: #333;
+  font-size: 15px;
+  line-height: 22px;
+}
+.hiw-arrow {
+  font-size: 45px;
+  font-weight: bold;
+  margin: 0 5px;
+  color: #000;
+}
+/* CONTACT */
+.company-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.company-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.company-logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+.company-card h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.company-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+
+.company-card li {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.company-card a {
+    color: #0d6efd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.company-card .phone {
+    font-size: 18px;
+    font-weight: bold;
+}
+#contact h2 {
+    text-align: center;
+    width: 100%;
+    font-size:30px;
+}
+#contact {
+    margin-bottom: 50px; /* adjust 30–80px as you like */
+}
+.tagline{
+  font-size:20px;
+  margin-bottom:20px;
+}
+.cities{
+  display:flex;
+  justify-content:center;
+  gap:45px;
+  font-size:22px;
+  margin-bottom:20px;
+}
+.phone{
+  font-size:24px;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+/* FOOTER */
+.vt-footer {
+    background: rgb(19,75,144);
+    padding: 40px 80px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+     padding-top: 40px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-logo img {
+    width: 60px;
+    height: 60px;
+}
+
+.company-name {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.social-title {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 22px;
+    margin-right: 15px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    opacity: 0.6;
+}
+
+.footer-menu, .footer-terms {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-menu h3, .footer-terms h3 {
+    margin-bottom: 18px;
+    font-size: 20px;
+}
+
+.footer-menu a, .footer-terms a {
+    color: #ddd;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.footer-menu a:hover, .footer-terms a:hover {
+    color: #00e78c;
+}
+
+.copyright {
+    margin-top: 25px;
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+
+
+</style>
+</head>
+<body>
+
+<!-- ======================= HEADER ======================= -->
+<div class="top-section">
+    <div>
+        <img src="img/logo.png" class="logo">
+        <h1>Pricing</h1>
+        <p>AI-powered PDF to Tally converter with unlimited customer-based posting.  
+           Fast, accurate & 100% reliable automation.</p>
+    </div>
+
+    <img src="img/tallytopdf.png" style="max-width:300px;">
+</div>
+
+<h2 class="subscription-title">Subscription Plans</h2>
+
+<!-- ======================= SWITCH ======================= -->
+<div class="toggle-box">
+    <button class="active" id="annualBtn">Annual</button>
+    <button id="monthlyBtn">Monthly</button>
+</div>
+
+<!-- ======================= PRICING CARD ======================= -->
+<div class="pricing-section">
+    <div class="pricing-card"
+         data-annual="₹5000/Year"
+         data-monthly="₹500/Month"
+         data-annual-original="₹10,000"
+         data-monthly-original="₹1,000">
+
+        <div class="left">
+            <h2>Unlimited Plan</h2>
+            <p class="originalPrice" style="text-decoration:line-through;">₹10,000</p>
+            <p class="price">₹5000/Year</p>
+            <button id="openPopup">Start 7 Day Free Trial</button>
+        </div>
+
+        <div class="right">
+            <h3>PDF TO Tally </h3>
+            <ul>
+                <li> Local Language Support</li>
+                <li> No Page Limit</li>
+                <li> Full Data Security (Local System)</li>
+                <li> 10× Faster Posting</li>
+                <li> Certified Tally Partner Services</li>
+                <li> 100% Reliability</li>
+                <li> Dedicated Support Team</li>
+
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- ===================== POPUP WITH IFRAME ================= -->
+<!-- ========================================================= -->
+<div id="popupModal">
+    <div class="modal-box">
+
+        <div class="modal-header">
+            Registration
+        </div>
+
+        <!-- LOAD openlogin.html HERE -->
+        <iframe src="login.html"></iframe>
+
+        <div class="close-btn" id="closePopup">Close</div>
+    </div>
+</div>
+<!-- HOW IT WORKS -->
+    <section class="how-it-works reveal" id="Work">
+        <h2>How It Works?</h2>
+
+        <div class="hiw-container">
+            <div class="hiw-step">
+                <img src="img/imag1.png" alt="Upload PDF">
+                <h3>Upload any Bank Statement from pdf</h3>
+                <p>You don't need templates anymore. Our software recognizes any Bank Statement (pdf) with 100% accuracy.</p>
+            </div>
+
+            <div class="hiw-arrow">➜</div>
+
+            <div class="hiw-step">
+                <img src="img/image2.png" alt="AI Recognition">
+                <h3>Auto Recognition, Choose ledgers</h3>
+                <p>AI checks data, matches items, applies mapping, and splits data correctly without errors.</p>
+            </div>
+
+            <div class="hiw-arrow">➜</div>
+
+            <div class="hiw-step">
+                <img src="img/image3.png" alt="Import to Tally">
+                <h3>Mass Import to Tally</h3>
+                <p>Instant import to Tally with 100% data accuracy and absolute safety.</p>
+            </div>
+        </div>
+    </section>
+
+     <!-- CONTACT -->
+<section class="contact reveal" id="contact">
+    <h2>Our Companies</h2>
+
+    <div class="company-wrapper">
+
+        <!-- LEFT: Vision Tech -->
+        <div class="company-card">
+            <img src="img/logo.png" class="company-logo" alt="Vision Tech Logo">
+            <h3>Vision Tech</h3>
+
+            <ul>
+                <li># Address: 32, 2nd Floor, Rayapandaram Street, Odakkadu, Avinashi Road, Tiruppur-641 602</li>
+                <li># Branch: 37, A.J Nest, GKD Nagar Nethaji Road, Pappanaickenpalayam-641 037</li>
+                <li>📧 Email: <a href="mailto:support@officeinfotech.in">support@officeinfotech.in</a></li>
+            </ul>
+
+            <p class="phone">📞 Cell: 9344455664</p>
+        </div>
+
+        <!-- RIGHT: HandBooks -->
+        <div class="company-card">
+            <img src="img/logo remove.png" class="company-logo" alt="HandBooks Logo">
+            <h3>HandBooks</h3>
+
+            <ul>
+                <li># Address: 32, 2nd Floor, Rayapandaram Street, Odakkadu, Avinashi Road, Tiruppur-641 602</li>
+                <li># Branch: 37, A.J Nest, GKD Nagar Nethaji Road, Pappanaickenpalayam-641 037</li>
+                <li>📧 Email: <a href="mailto:support@officeinfotech.in">support@officeinfotech.in</a></li>
+            </ul>
+
+            <p class="phone">📞 Cell: 9344455664</p>
+        </div>
+
+    </div>
+</section>
+
+    <!-- FOOTER -->
+   <footer class="vt-footer">
+    <div class="footer-container">
+        
+        <!-- LEFT SIDE: Logo + Social -->
+        <div class="footer-left">
+            <div class="footer-logo">
+                <img src="img/logo.png" alt="Vision Tech Logo">
+                <h2 class="company-name">Vision Tech & Handbooks Software</h2>
+            </div>
+
+            <p class="social-title">Follow our Social Media Pages</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <p class="copyright">© 2025 Vision Tech. All Rights Reserved.</p>
+        </div>
+
+        <!-- MIDDLE MENU -->
+        <div class="footer-menu">
+            <h3>Menu</h3>
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Book a Demo</a>
+            <a href="#">Pricing</a>
+        </div>
+
+        <!-- RIGHT TERMS -->
+        <div class="footer-terms">
+            <h3>Terms & Conditions</h3>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Referral Policy</a>
+            <a href="#">Refund Policy</a>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+// ===== PRICE SWITCH =====
+const annualBtn = document.getElementById('annualBtn');
+const monthlyBtn = document.getElementById('monthlyBtn');
+const cards = document.querySelectorAll('.pricing-card');
+
+annualBtn.onclick = () => {
+    cards.forEach(card => {
+        card.querySelector('.price').textContent = card.dataset.annual;
+        card.querySelector('.originalPrice').textContent = card.dataset.annualOriginal;
+    });
+    annualBtn.classList.add('active');
+    monthlyBtn.classList.remove('active');
+};
+
+monthlyBtn.onclick = () => {
+    cards.forEach(card => {
+        card.querySelector('.price').textContent = card.dataset.monthly;
+        card.querySelector('.originalPrice').textContent = card.dataset.monthlyOriginal;
+    });
+    monthlyBtn.classList.add('active');
+    annualBtn.classList.remove('active');
+};
+
+// ===== POPUP OPEN =====
+document.getElementById("openPopup").onclick = function () {
+    document.getElementById("popupModal").style.display = "flex";
+};
+
+// ===== POPUP CLOSE =====
+document.getElementById("closePopup").onclick = function () {
+    document.getElementById("popupModal").style.display = "none";
+};
+
+// Close when clicking outside
+window.onclick = function(event) {
+    if (event.target === document.getElementById("popupModal")) {
+        document.getElementById("popupModal").style.display = "none";
+    }
+};
+</script>
+
+</body>
+</html>

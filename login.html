@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registration Popup</title>
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f8fb;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 1200px;
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(8,20,40,0.35);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 0px);
+      overflow: hidden;
+      animation: modalIn .22s ease;
+      position: relative;
+      height: 700px;
+      margin-top: -0px;
+    }
+
+    @keyframes modalIn {
+      from { transform: translateY(-8px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 22px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 26px;
+      color: #11407a;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 0 22px 22px;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    .input-group { position: relative; }
+
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.7;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 12px 12px 42px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    #otpInput {
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    #verifyInside {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #c3c6cc3a;
+      color: rgb(19,75,144);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    #timer { margin-top: 8px; color: #dc2626; font-size: 13px; font-weight: bold; }
+    #otpMsg { margin-top: 8px; font-weight: bold; }
+
+    .modal-actions { padding: 22px; }
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: #11407a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .footer {
+      text-align:center;
+      font-size:13px;
+      color:#64748b;
+      padding-bottom: 20px;
+      margin-top: 15px;
+    }
+
+    .footer a {
+      color: #003d80;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- REGISTRATION SCREEN ONLY -->
+<div class="modal-card" id="registerCard">
+
+  <div class="modal-header">
+    <div style="width:48px;height:48px;border-radius:50%;background:#eef6ff;display:flex;align-items:center;justify-content:center">
+      <i data-lucide="building-2" style="color:#1f4f8b"></i>
+    </div>
+    <div>
+      <h2 class="modal-title">Registration</h2>
+      <p style="margin:0;color:#6b7280;font-size:13px;">Please fill in your details to register</p>
+    </div>
+  </div>
+
+  <div class="modal-body">
+    <form id="regForm">
+
+      <label>Company Name</label>
+      <div class="input-group">
+        <div class="input-icon"><i data-lucide="building-2"></i></div>
+        <input type="text" id="companyName">
+      </div>
+
+      <label>Tally Serial Number</label>
+      <div class="input-group">
+        <div class="input-icon"><i data-lucide="hash"></i></div>
+        <input type="text" id="tallySerial">
+      </div>
+
+      <label>Email</label>
+      <div class="input-group">
+        <div class="input-icon"><i data-lucide="mail"></i></div>
+        <input type="email" id="email">
+      </div>
+
+      <label>Mobile Number</label>
+      <div class="input-group">
+        <div class="input-icon"><i data-lucide="phone"></i></div>
+        <input type="tel" id="mobile">
+        <span id="verifyInside">Send OTP</span>
+      </div>
+
+      <div id="otpSection" style="display:none;">
+        <label>Enter OTP</label>
+        <input type="number" id="otpInput" placeholder="Enter OTP">
+        <div id="timer">60s</div>
+        <div id="otpMsg"></div>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="modal-actions">
+    <button class="btn-submit" id="submitRegistration">
+      Submit Registration
+    </button>
+  </div>
+
+  <!-- UPDATED LOGIN LINK: OPEN IN NEW TAB -->
+  <div class="footer">@ DEVELOPED BY VISIONTECH SOFTWARE 
+  </div>
+
+</div>
+
+<script>
+lucide.createIcons();
+
+const verifyInside = document.getElementById("verifyInside");
+const otpSection = document.getElementById("otpSection");
+const otpInput = document.getElementById("otpInput");
+const otpMsg = document.getElementById("otpMsg");
+const timerDisplay = document.getElementById("timer");
+const submitBtn = document.getElementById("submitRegistration");
+
+let timeLeft = 60;
+let timerInterval;
+let generatedOTP = "";
+
+verifyInside.onclick = function () {
+  const mobile = document.getElementById("mobile").value.trim();
+
+  const mobileRegex = /^[0-9]{10}$/;
+  if (!mobileRegex.test(mobile)) {
+    alert("❌ Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  otpSection.style.display = "block";
+
+  generatedOTP = generateOTP();
+  console.log("OTP (Testing):", generatedOTP);
+
+  verifyInside.style.pointerEvents = "none";
+  verifyInside.style.opacity = "0.6";
+  verifyInside.textContent = "Wait...";
+
+  startTimer();
+};
+
+function startTimer() {
+  timeLeft = 30;
+  clearInterval(timerInterval);
+  timerDisplay.textContent = "30s";
+
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    timerDisplay.textContent = timeLeft + "s";
+
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      timerDisplay.textContent = "OTP expired";
+
+      verifyInside.style.pointerEvents = "auto";
+      verifyInside.style.opacity = "1";
+      verifyInside.textContent = "Send OTP";
+    }
+  }, 1000);
+}
+
+function generateOTP() {
+  return Math.floor(100000 + Math.random() * 900000).toString();
+}
+
+submitBtn.onclick = async function (e) {
+  e.preventDefault();
+
+  const companyName = document.getElementById("companyName").value.trim();
+  const tallySerial = document.getElementById("tallySerial").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+  const enteredOTP = otpInput.value.trim();
+
+  if (!/^[0-9]{10}$/.test(mobile)) {
+    alert("❌ Invalid mobile number"); return;
+  }
+
+  if (!enteredOTP) {
+    alert("❌ Please enter OTP."); return;
+  }
+
+  if (enteredOTP !== generatedOTP) {
+    otpMsg.textContent = "❌ Incorrect OTP!";
+    otpMsg.style.color = "red";
+    return;
+  }
+
+  otpMsg.textContent = "✔ OTP Verified!";
+  otpMsg.style.color = "green";
+
+  try {
+    const response = await fetch("http://localhost:2000/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ companyName, tallySerial, email, mobile })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      alert("✔ Registration successful!");
+      if (window.location.origin === "https://localhost:44333") {
+        window.location.href = "/loginpage.aspx";
+      }
+    } else {
+      alert("❌ Registration failed: " + data.message);
+    }
+  } catch (err) {
+    console.error(err);
+    alert("❌ Server error");
+  }
+};
+</script>
+
+</body>
+</html>

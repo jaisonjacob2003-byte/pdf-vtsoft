@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Tally | Vision Tech</title>
+
+    <!-- LINK CSS -->
+    <link rel="stylesheet" href="style.css">
+
+<style>
+/* ===== POPUP OVERLAY ===== */
+#popupOverlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popupBox {
+  width: 420px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  animation: pop 0.3s ease-in-out;
+}
+
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+#popupFrame {
+  width: 100%;
+  height: 550px;
+  border: none;
+}
+
+.closePopup {
+  position: absolute;
+  top: -40px;
+  right: -15px;
+  font-size: 45px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+/* Secondary button */
+.secondary-btn {
+    margin-top: 12px;
+    background-color: #c2185b;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 32px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.secondary-btn:hover {
+    background-color: #880e4f;
+}
+
+/* Simple Button */
+.simple-btn {
+    background:  #c2185b;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.simple-btn:hover {
+    background:  #880e4f;
+}
+
+/* ====== MODAL POPUP ====== */
+.modal {
+    display: none;
+}
+</style>
+
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a href="https://wa.me/919344455664?text=We%20need%20the%20complete%20details%20in%20the%20PDF%20to%20proceed%20with%20the%20Tally%20entry.%20Could%20you%20forward%20it%20to%20us%20so%20we%20can%20finalize%20the%20processing%3F" 
+   class="whatsapp-float" target="_blank">
+    <img src="img/whatsapplooo.png" class="whatsapp-icon" alt="WhatsApp">
+</a>
+
+<!-- NAVBAR -->
+<nav class="navbar reveal">
+    <div class="brand-box">
+        <img src="img/logo.png" class="logo" alt="Vision Tech Logo">
+        <span class="brand-text"><span class="vision">Vision</span><span class="tech">Tech</span></span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#Work">How it works</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+  <button class="simple-btn" onclick="window.location.href='dealer.html'">Partner Login</button>
+</li>
+
+    </ul>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero reveal" id="hero">
+    <div class="hero-text">
+        <h1>Bank Statement PDF to Tally</h1>
+        <p>Smart AI-Based Auto Posting from Bank PDF to Tally Ledger<br>
+           100% Accurate | Fast | Secured</p>
+
+        <button class="cta-btn" onclick="openPopup()">Click Here PDF To Tally - Demo</button>
+        <button class="cta-btn secondary-btn" onclick="window.location.href='https://localhost:44333/loginpage'">
+            Login to Your Account
+        </button>
+    </div>
+
+    <img src="img/main1.png" class="hero-img" alt="AI PDF to Tally">
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works reveal" id="Work">
+    <h2>How It Works?</h2>
+    <div class="hiw-container">
+        <div class="hiw-step">
+            <img src="img/imag1.png" alt="Upload PDF">
+            <h3>Upload any Bank Statement from PDF</h3>
+            <p>Our software recognizes any Bank Statement PDF with 100% accuracy.</p>
+        </div>
+        <div class="hiw-arrow">➜</div>
+        <div class="hiw-step">
+            <img src="img/image2.png" alt="AI Recognition">
+            <h3>Auto Recognition, Choose Ledgers</h3>
+            <p>AI checks data, applies mapping, and splits data correctly without errors.</p>
+        </div>
+        <div class="hiw-arrow">➜</div>
+        <div class="hiw-step">
+            <img src="img/image3.png" alt="Import to Tally">
+            <h3>Mass Import to Tally</h3>
+            <p>Instant import to Tally with 100% accuracy and safety.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features reveal" id="features">
+    <h2>Why Choose Vision Tech?</h2>
+    <div class="features-grid">
+        <div class="box">Local Language Support</div>
+        <div class="box">Affordable Price</div>
+        <div class="box">No Page Limit</div>
+        <div class="box">Full Data Security (Local System)</div>
+        <div class="box">10× Faster Posting</div>
+        <div class="box">Tally Support & Clarifications</div>
+        <div class="box">Certified Tally Partner Services</div>
+        <div class="box">100% Reliability</div>
+        <div class="box">Dedicated Support Team</div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+    <h2>Our Companies</h2>
+    <div class="company-wrapper">
+        <div class="company-card">
+            <img src="img/logo.png" class="company-logo" alt="Vision Tech Logo">
+            <h3>Vision Tech</h3>
+            <ul>
+                <li># Address: 32, 2nd Floor, Rayapandaram Street, Odakkadu, Avinashi Road, Tiruppur-641 602</li>
+                <li># Branch: 37, A.J Nest, GKD Nagar Nethaji Road, Pappanaickenpalayam-641 037</li>
+                <li>📧 Email: <a href="mailto:support@officeinfotech.in">support@officeinfotech.in</a></li>
+            </ul>
+            <p class="phone">📞 Cell: 9344455664</p>
+        </div>
+        <div class="company-card">
+            <img src="img/logo remove.png" class="company-logo" alt="HandBooks Logo">
+            <h3>HandBooks</h3>
+            <ul>
+                <li># Address: 32, 2nd Floor, Rayapandaram Street, Odakkadu, Avinashi Road, Tiruppur-641 602</li>
+                <li># Branch: 37, A.J Nest, GKD Nagar Nethaji Road, Pappanaickenpalayam-641 037</li>
+                <li>📧 Email: <a href="mailto:support@officeinfotech.in">support@officeinfotech.in</a></li>
+            </ul>
+            <p class="phone">📞 Cell: 9344455664</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="vt-footer">
+    <div class="footer-container">
+        <div class="footer-left">
+            <div class="footer-logo">
+                <img src="img/logo.png" alt="Vision Tech Logo">
+                <h2 class="company-name">Vision Tech & Handbooks Software</h2>
+            </div>
+            <p class="social-title">Follow our Social Media Pages</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">© 2025 Vision Tech. All Rights Reserved.</p>
+        </div>
+
+        <div class="footer-menu">
+            <h3>Menu</h3>
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Book a Demo</a>
+            <a href="#">Pricing</a>
+        </div>
+
+        <div class="footer-terms">
+            <h3>Terms & Conditions</h3>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Referral Policy</a>
+            <a href="#">Refund Policy</a>
+        </div>
+    </div>
+</footer>
+
+<!-- SCROLL REVEAL SCRIPT -->
+<script>
+function revealOnScroll() {
+    document.querySelectorAll(".reveal").forEach(el => {
+        let windowHeight = window.innerHeight;
+        let elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 100) {
+            el.classList.add("active");
+        }
+    });
+}
+window.addEventListener("load", revealOnScroll);
+window.addEventListener("scroll", revealOnScroll);
+</script>
+
+<!-- PDF DEMO POPUP -->
+<div id="popupOverlay">
+  <div class="popupBox">
+    <span class="closePopup" onclick="closePopup()">×</span>
+    <iframe id="popupFrame" src=""></iframe>
+  </div>
+</div>
+
+<script>
+function openPopup() {
+  document.getElementById("popupFrame").src = "login.html";
+  document.getElementById("popupOverlay").style.display = "flex";
+}
+
+function closePopup() {
+  document.getElementById("popupOverlay").style.display = "none";
+  document.getElementById("popupFrame").src = "";
+}
+
+document.getElementById("popupOverlay").addEventListener("click", function(event) {
+  const popupBox = document.querySelector(".popupBox");
+  if (!popupBox.contains(event.target)) closePopup();
+});
+</script>
+
+</body>
+</html>

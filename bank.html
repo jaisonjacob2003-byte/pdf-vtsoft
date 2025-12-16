@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PDF to Tally Dashboard</title>
+<link rel="stylesheet" href="bank.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- COMPANY NAME BIG IN TOP -->
+    <h1 id="companyName" class="company"></h1>
+
+    <!-- FIRST ROW CONTROLS -->
+    <div class="row">
+
+        <!-- LEFT SIDE -->
+        <div class="left-side">
+            <div class="section">
+                <label>Select Bank</label>
+                <select id="cmbBank" class="dropdown">
+                    <option value="">-- Select Bank --</option>
+                    <option>Axis Bank</option>
+                    <option>State Bank of India</option>
+                    <option>Bank of Baroda</option>
+                    <option>Bank of India</option>
+                    <option>Union Bank of India</option>
+                    <option>Indian Bank</option>
+                    <option>Indian Overseas Bank</option>
+                    <option>Punjab National Bank</option>
+                    <option>Canara Bank</option>
+                    <option>Central Bank of India</option>
+                    <option>HDFC Bank</option>
+                    <option>ICICI Bank</option>
+                    <option>Kotak Mahindra Bank</option>
+                    <option>Federal Bank</option>
+                    <option>Dhanlaxmi Bank</option>
+                    <option>Karur Vysya Bank</option>
+                    <option>City Union Bank</option>
+                    <option>Tamilnad Mercantile Bank Ltd</option>
+                </select>
+            </div>
+
+            <!-- FILE UPLOAD & SHOW BUTTON -->
+            <input type="file" id="pdfInput" accept="application/pdf" style="display: none;">
+            <button class="upload-btn" onclick="document.getElementById('pdfInput').click()">Upload PDF</button>
+            <button id="showBtn" class="show-btn">Show</button>
+
+            <span id="pdfName" style="font-size:15px; font-weight:bold; margin-left:10px;"></span>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right-side">
+            <div class="section">
+                <label>Ledger</label>
+                <select id="ledgerDropdown" class="dropdown"></select>
+            </div>
+
+            <div class="section">
+                <label>Bank Ledger</label>
+                <select id="bankLedgerDropdown" class="dropdown"></select>
+            </div>
+
+            <button id="postBtn" class="post-btn">
+                POST TO <img src="img/tally img.png" alt="Tally Logo" class="tally-logo-in-button">
+            </button>
+        </div>
+
+    </div>
+
+    <!-- STATEMENT INFO + TABLE -->
+    <div id="statementInfo" style="font-size:17px; font-weight:bold; margin-top:18px;"></div>
+    <div id="tableContainer" style="margin-top:15px;"></div>
+
+</div>
+<script>
+async function loadCompanyName() {
+    try {
+        const res = await fetch("http://localhost:3000/getCompany");
+        const companies = await res.json();
+        const company = companies[0] || "No company found";
+        document.getElementById("companyName").innerText = company;
+        loadLedgers(company);
+    } catch {
+        document.getElementById("companyName").innerText = "Failed to load company";
+    }
+}
+
+async function loadLedgers(company) {
+    try {
+        const ledgerRes = await fetch(`http://localhost:3000/getLedger?company=${company}`);
+        const ledgers = await ledgerRes.json();
+        document.getElementById("ledgerDropdown").innerHTML = "";
+        ledgers.forEach(x => ledgerDropdown.add(new Option(x)));
+
+        const bankRes = await fetch(`http://localhost:3000/getBankLedger?company=${company}`);
+        const banks = await bankRes.json();
+        document.getElementById("bankLedgerDropdown").innerHTML = "";
+        banks.forEach(x => bankLedgerDropdown.add(new Option(x)));
+    } catch {}
+}
+
+// Save selected PDF file
+let selectedPdfFile = null;
+
+document.getElementById("pdfInput").addEventListener("change", () => {
+    selectedPdfFile = pdfInput.files[0];
+    let file = selectedPdfFile.name;
+    if (file.length > 25) file = file.substring(0, 22) + "...";
+    document.getElementById("pdfName").innerText = file;
+});
+
+// SHOW button logic
+document.getElementById("showBtn").addEventListener("click", async () => {
+    if (!selectedPdfFile) {
+        alert("Please upload a PDF first");
+        return;
+    }
+
+    let form = new FormData();
+    form.append("file", selectedPdfFile);
+    form.append("bank", document.getElementById("cmbBank").value);
+
+    const res = await fetch("http://localhost:3000/parseAxisPdf", {
+        method: "POST",
+        body: form
+    });
+
+    const result = await res.json();
+    const columns = result.columns;
+    const rows = result.rows;
+
+    if (!columns || !rows) {
+        alert("Statement not found in PDF");
+        return;
+    }
+
+    // Display total columns
+    document.getElementById("statementInfo").innerText =
+        "Total Columns: " + columns.length;
+
+    // Build HTML Table
+    let html = `<table border="1" cellpadding="6" style="border-collapse: collapse; width:100%;">`;
+    html += "<tr>";
+    columns.forEach(col => html += `<th>${col}</th>`);
+    html += "</tr>";
+
+    rows.forEach(r => {
+        html += "<tr>";
+        r.forEach(c => html += `<td>${c}</td>`);
+        html += "</tr>";
+    });
+
+    html += "</table>";
+    document.getElementById("tableContainer").innerHTML = html;
+});
+
+// Auto-load company & ledgers
+loadCompanyName();
+</script>
+
+</body>
+</html>
